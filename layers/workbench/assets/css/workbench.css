@@ -514,8 +514,7 @@
     border-radius: 0;
     color: var(--alp-workbench-text-muted);
     background: transparent;
-    font-size: 0.625rem;
-    text-transform: uppercase;
+    font-size: 12px;
 }
 
 .alp-workbench-bottom-panel-modes > .alp-workbench-bottom-panel-mode--active {
@@ -699,10 +698,8 @@
     background: none;
     color: inherit;
     cursor: pointer;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
 }
 .alp-workbench-sidebar-section-header:hover {
     background: var(--alp-workbench-hover);

@@ -33,7 +33,7 @@ const theme = ref<ButtonPassThroughOptions>({
         p-vertical:flex-col p-vertical:h-auto p-vertical:py-2 p-fluid:w-full p-fluid:p-icon-only:w-[2.125rem]
         p-icon-only:w-[2.125rem] p-icon-only:px-0 p-icon-only:gap-0
         p-icon-only:p-rounded:rounded-full
-        p-small:text-sm p-small:h-[1.75rem] p-small:px-[0.625rem] p-small:p-icon-only:w-[1.75rem]
+        p-small:text-[0.8125rem] p-small:h-[1.75rem] p-small:px-[0.625rem] p-small:p-icon-only:w-[1.75rem]
         p-large:text-xl p-large:h-[2.875rem] p-large:px-6 p-large:p-icon-only:w-[2.875rem]
         p-raised:shadow-sm p-rounded:rounded-[2rem]
         p-outlined:bg-transparent enabled:hover:p-outlined:bg-surface-50 enabled:active:p-outlined:bg-surface-100
@@ -51,7 +51,7 @@ const theme = ref<ButtonPassThroughOptions>({
     loadingIcon: ``,
     icon: `p-right:order-1 p-bottom:order-2`,
     label: `font-medium p-icon-only:invisible p-icon-only:w-0
-        p-small:text-sm p-large:text-[1.125rem]`,
+        p-small:text-[0.8125rem] p-large:text-[1.125rem]`,
     pcBadge: {
         root: `min-w-4 h-4 leading-4`
     }
