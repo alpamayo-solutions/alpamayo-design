@@ -2,6 +2,7 @@
 // with the control border, so it reads as a button and not as loose text. Only
 // an icon-only text button (a toolbar icon) and a link stay without an edge.
 const labelled = (props) => props.label != null && props.label !== '';
+const filled = (props) => !props.text && !props.outlined && !props.link;
 
 export default {
     root: ({ props, context, parent, instance }) => ({
@@ -14,11 +15,13 @@ export default {
             //
             // The scale itself is the height the padding model produces for the
             // other controls, so a button and the input beside it agree:
-            //   small  py-1.5 (12) + text-sm  (14) + border (2) = 28px = 1.75rem
+            //   small  py-1.5 (12) + line     (14) + border (2) = 28px = 1.75rem
             //   normal py-2   (16) + inherited(16) + border (2) = 34px = 2.125rem
             //   large  py-3   (24) + text-xl  (20) + border (2) = 46px = 2.875rem
             // It previously read 2.1 / 2.6 / 3.35rem, chosen independently, which
             // left the normal button 7.6px taller than the normal input.
+            // A small button's text is 13px: never larger than that of a normal
+            // button, which inherits the size around it (13px in PREKIT).
             'box-border',
 
             'shrink-0',
@@ -41,7 +44,7 @@ export default {
             'leading-[normal]',
             {
                 'h-[2.125rem]': props.size === null,
-                'text-sm h-[1.75rem]': props.size === 'small',
+                'text-[0.8125rem] h-[1.75rem]': props.size === 'small',
                 'text-xl h-[2.875rem]': props.size === 'large'
             },
             {
@@ -623,7 +626,15 @@ export default {
             },
 
             // Disabled
-            { 'opacity-60 pointer-events-none cursor-default': context.disabled },
+            { 'pointer-events-none cursor-default': context.disabled },
+            // A filled one loses its colour: at 60 % opacity the brand colour is
+            // another solid colour and reads as a button to press. The border is
+            // fainter than `control-border`, which an enabled secondary has.
+            {
+                'bg-surface-100! dark:bg-surface-800! border-surface-200! dark:border-surface-700! text-surface-500! dark:text-surface-400!':
+                    context.disabled && filled(props),
+                'opacity-60': context.disabled && !filled(props)
+            },
 
             // Transitions
             'transition duration-200 ease-in-out',
